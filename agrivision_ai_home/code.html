@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AgriVision AI - The Future of Precision Agriculture</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container": "#e6eeff",
+                      "outline-variant": "#c1c8c2",
+                      "on-secondary": "#ffffff",
+                      "tertiary": "#232629",
+                      "on-tertiary-fixed-variant": "#44474a",
+                      "error": "#ba1a1a",
+                      "on-primary-container": "#85af99",
+                      "surface-container-highest": "#d6e3fb",
+                      "inverse-primary": "#a4d0b9",
+                      "primary": "#002d1d",
+                      "tertiary-container": "#393c3f",
+                      "on-tertiary-fixed": "#191c1e",
+                      "error-container": "#ffdad6",
+                      "on-tertiary": "#ffffff",
+                      "inverse-on-surface": "#eaf1ff",
+                      "inverse-surface": "#243143",
+                      "on-secondary-fixed-variant": "#004493",
+                      "secondary": "#0058bc",
+                      "primary-fixed": "#c0edd4",
+                      "surface-variant": "#d6e3fb",
+                      "on-primary": "#ffffff",
+                      "surface": "#f8f9ff",
+                      "secondary-container": "#0070eb",
+                      "on-primary-fixed-variant": "#264e3d",
+                      "tertiary-fixed-dim": "#c4c7ca",
+                      "outline": "#717973",
+                      "on-primary-fixed": "#002114",
+                      "on-error": "#ffffff",
+                      "surface-container-low": "#eff4ff",
+                      "background": "#f8f9ff",
+                      "primary-fixed-dim": "#a4d0b9",
+                      "on-secondary-container": "#fefcff",
+                      "on-background": "#0f1c2d",
+                      "surface-container-lowest": "#ffffff",
+                      "on-surface": "#0f1c2d",
+                      "on-tertiary-container": "#a4a6a9",
+                      "on-secondary-fixed": "#001a41",
+                      "surface-tint": "#3e6654",
+                      "tertiary-fixed": "#e0e3e6",
+                      "on-surface-variant": "#414944",
+                      "secondary-fixed-dim": "#adc6ff",
+                      "surface-dim": "#cddbf2",
+                      "surface-container-high": "#dce9ff",
+                      "on-error-container": "#93000a",
+                      "surface-bright": "#f8f9ff",
+                      "secondary-fixed": "#d8e2ff",
+                      "primary-container": "#1a4332"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "gutter": "24px",
+                      "base": "8px",
+                      "container-max": "1440px",
+                      "margin-mobile": "16px",
+                      "margin-desktop": "40px"
+              },
+              "fontFamily": {
+                      "headline-lg": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "label-sm": [
+                              "JetBrains Mono"
+                      ],
+                      "label-md": [
+                              "JetBrains Mono"
+                      ],
+                      "headline-lg-mobile": [
+                              "Inter"
+                      ],
+                      "display-lg": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "letterSpacing": "0.02em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "60px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        .glow-active {
+            box-shadow: 0 0 0 2px #0058bc; /* Tech-Blue */
+        }
+        .card-shadow {
+            box-shadow: 0 12px 24px -10px rgba(0,0,0,0.1); /* Ambient soft shadow */
+        }
+      </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="bg-surface sticky full-width top-0 z-50 border-b border-outline-variant">
+<div class="flex justify-between items-center h-20 px-margin-mobile md:px-margin-desktop w-full max-w-container-max mx-auto">
+<!-- Brand -->
+<div class="flex items-center gap-base">
+<img alt="AgriVision AI Logo" class="h-10 w-10 rounded-DEFAULT object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDiw8Dj3G5sUxF8_1hK-k-dDpuNPNKMq0tdAZQL5MIcBRFaf_vREu6uHURHEhE6PUa4joCuLHA7oUEsX0VdbOl9lUK8qZ_7MqmtlMeAc0t5XbcmPd85DWb3j6_gdl95JD5Yi7rI9MdYmfH5xI4w7mdbjOxNW60E9kwX5V-cy9bDYNOjShfnMRMyZ7zlkbjlJ2M3fWI75IeLyKEhsAg1RZ-_qu8RNJ1uDvKSp9_SRSyETjzeJIiHMJ-Y0g"/>
+<span class="font-headline-md text-headline-md font-bold text-primary">AgriVision AI</span>
+</div>
+<!-- Navigation Links (Web) -->
+<nav class="hidden md:flex gap-gutter items-center h-full">
+<a class="text-secondary font-bold border-b-2 border-secondary h-full flex items-center hover:text-secondary transition-colors" href="#">Technology</a>
+<a class="text-on-surface-variant h-full flex items-center hover:text-secondary transition-colors" href="#">Solution</a>
+<a class="text-on-surface-variant h-full flex items-center hover:text-secondary transition-colors" href="#">Dashboard</a>
+<a class="text-on-surface-variant h-full flex items-center hover:text-secondary transition-colors" href="#">Reports</a>
+</nav>
+<!-- Actions (Web) -->
+<div class="hidden md:flex items-center gap-base">
+<button class="bg-surface text-secondary border border-outline-variant px-4 py-2 rounded-DEFAULT font-label-md text-label-md hover:bg-surface-container transition-colors">Generate Report</button>
+<button class="bg-primary text-on-primary px-4 py-2 rounded-DEFAULT font-label-md text-label-md hover:bg-primary-container transition-colors">Start Scan</button>
+</div>
+<!-- Mobile Menu Toggle -->
+<button class="md:hidden text-primary">
+<span class="material-symbols-outlined text-3xl">menu</span>
+</button>
+</div>
+</header>
+<!-- Hero Section -->
+<main class="flex-grow flex flex-col relative overflow-hidden">
+<!-- Hero Background Canvas -->
+<div class="absolute inset-0 z-0 bg-surface-container" data-alt="A high-altitude aerial view of vast, meticulously organized agricultural fields forming a geometric grid pattern. The scene is illuminated by crisp, bright morning sunlight typical of modern light-mode tech aesthetics. Subtle, glowing digital blue gridlines overlay the landscape, suggesting advanced AI scanning and precision drone telemetry. The color palette mixes organic forest greens and earthy tones with sharp, clean whites and tech-blue highlights. The mood is highly professional, innovative, and deeply focused on data-driven agriculture." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCm2ybG1B2JVYUM62KUGGAafR95hic4joxPil9CeRCKzEnAhCjt_8Y0-LLRRfykwvsTKW5VUsRnhE2Dl-qoPWXyFmsNHfujtaxCIx6CPZMcv1DH9VmEDvzILzozOGmYzD2eDsHV6bfbUOVeqZlHINJzLVUeTQdqfySgyxawKwhhMyg4aC3--_nSd6NGJz4Sk5p7a3G-5WWoQwQrdxFYw2jt2merEo_FZntKlq9Vj-IJm4Jf4m08JHhWOA')">
+<!-- Overlay gradient to ensure text readability -->
+<div class="absolute inset-0 bg-gradient-to-b from-surface/80 via-surface/60 to-surface/90"></div>
+</div>
+<div class="relative z-10 max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-16 md:py-32 w-full flex-grow flex flex-col justify-center">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-center">
+<!-- Hero Content -->
+<div class="md:col-span-7 flex flex-col gap-6">
+<div class="inline-flex items-center gap-2 bg-surface-container-highest/80 backdrop-blur-sm border border-outline-variant px-3 py-1.5 rounded-full w-fit">
+<span class="material-symbols-outlined text-secondary text-sm">rocket_launch</span>
+<span class="font-label-sm text-label-sm text-secondary">New v2.0 AI Engine Released</span>
+</div>
+<h1 class="font-display-lg text-display-lg text-primary tracking-tight">The Future of Precision Agriculture</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+                        Autonomous drone-based crop disease detection powered by Edge and Cloud AI. Transform your fields into data-rich landscapes for higher yields and sustainable farming.
+                    </p>
+<div class="flex flex-wrap gap-4 mt-4">
+<button class="bg-primary text-on-primary px-6 py-3 rounded-DEFAULT font-label-md text-label-md flex items-center gap-2 hover:bg-primary-container transition-colors shadow-sm">
+                            Explore the Technology
+                            <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+<button class="bg-surface text-secondary border border-outline-variant px-6 py-3 rounded-DEFAULT font-label-md text-label-md flex items-center gap-2 hover:bg-surface-container transition-colors shadow-sm">
+                            View Dashboard
+                            <span class="material-symbols-outlined text-sm">dashboard</span>
+</button>
+</div>
+</div>
+<!-- Bento Grid Features (Right Side) -->
+<div class="md:col-span-5 grid grid-cols-2 gap-4 mt-12 md:mt-0">
+<!-- Feature 1: Drones -->
+<div class="col-span-2 bg-surface border border-outline-variant rounded-xl p-6 card-shadow flex flex-col gap-4 relative overflow-hidden group hover:border-secondary transition-colors cursor-pointer">
+<div class="absolute top-0 right-0 p-4 opacity-10">
+<span class="material-symbols-outlined text-8xl">flight</span>
+</div>
+<div class="w-12 h-12 bg-secondary-container rounded-full flex items-center justify-center text-on-secondary mb-2 relative z-10">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">flight_takeoff</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary relative z-10">Autonomous Drones</h3>
+<p class="font-body-md text-body-md text-on-surface-variant relative z-10">Program complex flight paths for hands-free field scanning and real-time data collection at scale.</p>
+<!-- Mini status indicator -->
+<div class="flex items-center gap-2 mt-auto pt-4 border-t border-outline-variant/50">
+<div class="w-2 h-2 rounded-full bg-secondary animate-pulse"></div>
+<span class="font-label-sm text-label-sm text-secondary uppercase">Fleet Active</span>
+</div>
+</div>
+<!-- Feature 2: Processing -->
+<div class="bg-surface border border-outline-variant rounded-xl p-6 card-shadow flex flex-col gap-3 group hover:border-secondary transition-colors cursor-pointer">
+<div class="w-10 h-10 bg-surface-container-highest rounded-lg flex items-center justify-center text-primary mb-1">
+<span class="material-symbols-outlined">memory</span>
+</div>
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-primary leading-tight">Instant AI Processing</h3>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm">Edge computing delivers diagnostic results before the drone lands.</p>
+</div>
+<!-- Feature 3: Heat Maps -->
+<div class="bg-surface border border-outline-variant rounded-xl p-6 card-shadow flex flex-col gap-3 group hover:border-secondary transition-colors cursor-pointer">
+<div class="w-10 h-10 bg-surface-container-highest rounded-lg flex items-center justify-center text-primary mb-1">
+<span class="material-symbols-outlined">map</span>
+</div>
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-primary leading-tight">Actionable Heat Maps</h3>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm">Pinpoint stress areas instantly with high-contrast health overlays.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Decorative Bottom Gradient -->
+<div class="h-24 bg-gradient-to-t from-surface to-transparent w-full absolute bottom-0 z-0 pointer-events-none"></div>
+</main>
+<!-- Footer -->
+<footer class="bg-tertiary w-full">
+<div class="w-full py-12 px-margin-mobile md:px-margin-desktop grid grid-cols-1 md:grid-cols-2 gap-8 max-w-container-max mx-auto text-on-tertiary">
+<div class="flex flex-col gap-4">
+<span class="font-headline-md text-headline-md font-bold text-on-tertiary">AgriVision AI</span>
+<p class="font-label-md text-label-md text-on-tertiary-fixed-variant max-w-sm">
+                    © 2024 AgriVision AI. Autonomous Aerial Intelligence for Precision Agriculture.
+                </p>
+</div>
+<div class="flex flex-col gap-2 md:items-end justify-center">
+<div class="flex gap-4 flex-wrap">
+<a class="font-label-md text-label-md text-on-tertiary-fixed-variant hover:text-on-tertiary underline transition-colors" href="#">Privacy Policy</a>
+<a class="font-label-md text-label-md text-on-tertiary-fixed-variant hover:text-on-tertiary underline transition-colors" href="#">Terms of Service</a>
+<a class="font-label-md text-label-md text-on-tertiary-fixed-variant hover:text-on-tertiary underline transition-colors" href="#">Contact Support</a>
+<a class="font-label-md text-label-md text-on-tertiary-fixed-variant hover:text-on-tertiary underline transition-colors" href="#">Careers</a>
+</div>
+</div>
+</div>
+</footer>
+</body></html>

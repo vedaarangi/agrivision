@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Disease Detection &amp; Analysis - AgriVision AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container": "#e6eeff",
+                    "outline-variant": "#c1c8c2",
+                    "on-secondary": "#ffffff",
+                    "tertiary": "#232629",
+                    "on-tertiary-fixed-variant": "#44474a",
+                    "error": "#ba1a1a",
+                    "on-primary-container": "#85af99",
+                    "surface-container-highest": "#d6e3fb",
+                    "inverse-primary": "#a4d0b9",
+                    "primary": "#002d1d",
+                    "tertiary-container": "#393c3f",
+                    "on-tertiary-fixed": "#191c1e",
+                    "error-container": "#ffdad6",
+                    "on-tertiary": "#ffffff",
+                    "inverse-on-surface": "#eaf1ff",
+                    "inverse-surface": "#243143",
+                    "on-secondary-fixed-variant": "#004493",
+                    "secondary": "#0058bc",
+                    "primary-fixed": "#c0edd4",
+                    "surface-variant": "#d6e3fb",
+                    "on-primary": "#ffffff",
+                    "surface": "#f8f9ff",
+                    "secondary-container": "#0070eb",
+                    "on-primary-fixed-variant": "#264e3d",
+                    "tertiary-fixed-dim": "#c4c7ca",
+                    "outline": "#717973",
+                    "on-primary-fixed": "#002114",
+                    "on-error": "#ffffff",
+                    "surface-container-low": "#eff4ff",
+                    "background": "#f8f9ff",
+                    "primary-fixed-dim": "#a4d0b9",
+                    "on-secondary-container": "#fefcff",
+                    "on-background": "#0f1c2d",
+                    "surface-container-lowest": "#ffffff",
+                    "on-surface": "#0f1c2d",
+                    "on-tertiary-container": "#a4a6a9",
+                    "on-secondary-fixed": "#001a41",
+                    "surface-tint": "#3e6654",
+                    "tertiary-fixed": "#e0e3e6",
+                    "on-surface-variant": "#414944",
+                    "secondary-fixed-dim": "#adc6ff",
+                    "surface-dim": "#cddbf2",
+                    "surface-container-high": "#dce9ff",
+                    "on-error-container": "#93000a",
+                    "surface-bright": "#f8f9ff",
+                    "secondary-fixed": "#d8e2ff",
+                    "primary-container": "#1a4332"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "base": "8px",
+                    "container-max": "1440px",
+                    "margin-mobile": "16px",
+                    "margin-desktop": "40px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "label-sm": ["JetBrains Mono"],
+                    "label-md": ["JetBrains Mono"],
+                    "headline-lg-mobile": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "60px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined[data-weight="fill"] {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+</style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="bg-surface text-primary font-body-md text-body-md sticky top-0 border-b border-outline-variant w-full z-50">
+<div class="flex justify-between items-center h-20 px-margin-mobile md:px-margin-desktop w-full max-w-container-max mx-auto">
+<a href="index.html" class="flex items-center gap-4">
+<img alt="AgriVision AI Logo" class="h-10 w-10 rounded-DEFAULT object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDiw8Dj3G5sUxF8_1hK-k-dDpuNPNKMq0tdAZQL5MIcBRFaf_vREu6uHURHEhE6PUa4joCuLHA7oUEsX0VdbOl9lUK8qZ_7MqmtlMeAc0t5XbcmPd85DWb3j6_gdl95JD5Yi7rI9MdYmfH5xI4w7mdbjOxNW60E9kwX5V-cy9bDYNOjShfnMRMyZ7zlkbjlJ2M3fWI75IeLyKEhsAg1RZ-_qu8RNJ1uDvKSp9_SRSyETjzeJIiHMJ-Y0g"/>
+<span class="font-headline-md text-headline-md font-bold text-primary">AgriVision AI</span>
+</a>
+<nav class="hidden md:flex gap-8 items-center h-full">
+<a class="text-on-surface-variant hover:text-secondary transition-colors" href="index.html">Home</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors" href="technology.html">Technology</a>
+<a class="text-secondary font-bold border-b-2 border-secondary pb-1" href="dashboard.html">Dashboard</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors" href="reports.html">Reports</a>
+</nav>
+<div class="hidden md:flex gap-4">
+<a href="reports.html" class="bg-surface text-secondary border border-outline-variant px-4 py-2 rounded font-label-md hover:bg-surface-container transition-colors inline-block">Generate Report</a>
+<a href="dashboard.html" class="bg-primary text-on-primary px-4 py-2 rounded font-label-md hover:bg-primary-container transition-colors inline-block">Start Scan</a>
+</div>
+<button id="mobile-menu-btn" class="md:hidden text-primary p-2 focus:outline-none" aria-label="Toggle Menu">
+<span class="material-symbols-outlined text-3xl">menu</span>
+</button>
+</div>
+<!-- Mobile Navigation Drawer -->
+<div id="mobile-menu" class="hidden md:hidden bg-surface border-b border-outline-variant px-margin-mobile py-4 space-y-3">
+<a class="block text-on-surface-variant py-2 pl-3 hover:text-secondary" href="index.html">Home</a>
+<a class="block text-on-surface-variant py-2 pl-3 hover:text-secondary" href="technology.html">Technology</a>
+<a class="block text-secondary font-bold py-2 border-l-4 border-secondary pl-3" href="dashboard.html">Dashboard</a>
+<a class="block text-on-surface-variant py-2 pl-3 hover:text-secondary" href="reports.html">Reports</a>
+<div class="pt-3 border-t border-outline-variant flex flex-col gap-2">
+<a href="reports.html" class="w-full text-center bg-surface text-secondary border border-outline-variant py-2 rounded font-label-md">Generate Report</a>
+<a href="dashboard.html" class="w-full text-center bg-primary text-on-primary py-2 rounded font-label-md">Start Scan</a>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-grow w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-8 flex flex-col lg:flex-row gap-gutter">
+<!-- Left Column: Core Data -->
+<div class="flex-grow flex flex-col gap-6">
+<header class="mb-2">
+<h1 class="font-headline-lg text-headline-lg md:font-headline-lg text-headline-lg-mobile md:text-headline-lg mb-2">Disease Detection &amp; Analysis</h1>
+<div class="flex flex-wrap gap-4 text-on-surface-variant font-label-sm text-label-sm">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">grass</span> Crop: Corn (Zea mays)</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">location_on</span> Sector 7G, North Field</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">flight</span> Flight ID: AV-DRN-0942</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">schedule</span> 14:32:05 UTC</span>
+</div>
+</header>
+<!-- Status Bar -->
+<div class="bg-surface-container rounded-lg p-4 border border-outline-variant">
+<div class="flex justify-between items-center mb-2 font-label-sm text-label-sm">
+<span class="font-bold text-primary">AI Analysis Progress</span>
+<span class="text-secondary font-bold">85% Complete</span>
+</div>
+<div class="w-full bg-surface-variant rounded-full h-2">
+<div class="bg-secondary h-2 rounded-full" style="width: 85%"></div>
+</div>
+</div>
+<!-- Comparison Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter flex-grow">
+<!-- Healthy Reference -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6 flex flex-col">
+<h3 class="font-headline-md text-headline-md mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-surface-tint" data-weight="fill">check_circle</span>
+                        Healthy Crop Reference
+                    </h3>
+<div class="flex-grow relative rounded overflow-hidden border border-outline-variant mb-4 bg-surface-variant h-64 md:h-auto min-h-[250px]">
+<img class="w-full h-full object-cover absolute inset-0" alt="High-resolution aerial view of a vibrant, perfectly healthy cornfield." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWvGrFAKfhl_wWbfyFF5mX--5pG_-T6kgu5jNAi1VFjMir17Q2K7w0c4HifzKRVD9K56IDtooZivQ9WwdJoBeFvIlgHxl1b6JPms-TuJI6ClCHiVchoQRi3lD-SQNz-4lG2QtyHKd4DGEthnrmYFfEsud_3da9uetiz4TkVnxlvcN7atvnYAj0WN8Lma_jPVITrrSc22Ox6DzH-359VDVl_R-gCqlQ-la8VzkpDOvDu9uB-pUklfDr3w"/>
+<div class="absolute top-2 left-2 bg-surface/80 text-primary px-2 py-1 rounded font-label-sm text-label-sm border border-outline-variant">
+                            CONF: 99.8%
+                        </div>
+</div>
+<div class="text-on-surface-variant">
+<p class="font-label-md text-label-md mb-1">Metrics:</p>
+<ul class="font-label-sm text-label-sm space-y-1">
+<li>NDVI: 0.82 (Optimal)</li>
+<li>Chlorophyll Content: High</li>
+<li>Water Stress: None</li>
+</ul>
+</div>
+</div>
+<!-- Detected Disease -->
+<div class="bg-surface-container-lowest border border-error rounded-lg p-6 flex flex-col relative overflow-hidden">
+<div class="absolute inset-0 bg-error/5 pointer-events-none"></div>
+<h3 class="font-headline-md text-headline-md mb-4 flex items-center gap-2 text-error">
+<span class="material-symbols-outlined" data-weight="fill">warning</span>
+                        Detected Anomaly
+                    </h3>
+<div class="flex-grow relative rounded overflow-hidden border-2 border-error mb-4 bg-surface-variant h-64 md:h-auto min-h-[250px] shadow-[0_0_15px_rgba(186,26,26,0.3)]">
+<img class="w-full h-full object-cover absolute inset-0" alt="High-resolution aerial drone imagery showing blight." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgSd6LVs_AzkWIGLMDaLfjynYXLQpGjz5z75U2L_LFgxCvZvSK_LylTCUjZz0Rn-5AKFyALr5V55Qoz0-_6KFoVpHZUoo7czIObvXSqryqFNoJ3QTANkxA92lYFKFuaiNSJSXGD-yBcPRDjDZHsmtw6MJ6NA1Uan-1LNSBdoLDEwPkqG2yaK0mEf3GrlxxRUpTzpZAsu_eElMHxeSB1YYyKZfiTVgDFYJBVAVz6QAYuGKlnlMAxyXl5w"/>
+<div class="absolute top-2 left-2 bg-error/90 text-on-error px-2 py-1 rounded font-label-sm text-label-sm border border-error">
+                            NCLB DETECTED
+                        </div>
+<div class="absolute bottom-2 right-2 flex gap-1">
+<span class="material-symbols-outlined text-error">center_focus_strong</span>
+</div>
+</div>
+<div class="text-on-surface-variant relative z-10">
+<div class="flex justify-between items-baseline mb-1">
+<p class="font-label-md text-label-md text-error font-bold">Diagnosis: Northern Corn Leaf Blight</p>
+<span class="font-label-sm text-label-sm bg-error-container text-on-error-container px-2 py-0.5 rounded">Severity: HIGH</span>
+</div>
+<ul class="font-label-sm text-label-sm space-y-1">
+<li>Affected Area: 1.2 Acres (14% of sector)</li>
+<li>Progression Est: Stage 2</li>
+<li>Confidence Score: 94.2%</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Edge AI Logs -->
+<aside class="w-full lg:w-[320px] shrink-0 flex flex-col">
+<div class="bg-tertiary text-on-tertiary rounded-lg border border-tertiary-container flex flex-col h-[500px] lg:h-full overflow-hidden shadow-lg">
+<div class="p-4 border-b border-tertiary-container bg-tertiary-container flex items-center justify-between">
+<h2 class="font-label-md text-label-md font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary-fixed-dim text-[18px]">terminal</span>
+                        Edge AI Telemetry Log
+                    </h2>
+<span class="flex h-3 w-3 relative">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary-fixed opacity-75"></span>
+<span class="relative inline-flex rounded-full h-3 w-3 bg-secondary-fixed-dim"></span>
+</span>
+</div>
+<div class="p-4 flex-grow overflow-y-auto font-label-sm text-label-sm text-tertiary-fixed-dim space-y-2 font-mono">
+<div class="flex gap-2"><span class="text-outline-variant">14:31:58</span><span class="text-primary-fixed-dim">INIT</span><span>Drone AV-0942 connected.</span></div>
+<div class="flex gap-2"><span class="text-outline-variant">14:32:00</span><span class="text-primary-fixed-dim">INFO</span><span>Commencing multi-spectral scan.</span></div>
+<div class="flex gap-2"><span class="text-outline-variant">14:32:01</span><span class="text-primary-fixed-dim">DATA</span><span>Streaming visual matrix (1080p, 60fps).</span></div>
+<div class="flex gap-2"><span class="text-outline-variant">14:32:02</span><span class="text-secondary-fixed-dim">PROC</span><span>Analyzing NDVI signatures...</span></div>
+<div class="flex gap-2"><span class="text-outline-variant">14:32:03</span><span class="text-secondary-fixed-dim">PROC</span><span>Segmenting canopy boundaries.</span></div>
+<div class="flex gap-2"><span class="text-outline-variant">14:32:04</span><span class="text-error">WARN</span><span>Anomaly detected in Sector 7G.</span></div>
+<div class="flex gap-2"><span class="text-outline-variant">14:32:04</span><span class="text-secondary-fixed-dim">PROC</span><span>Isolating abnormal pixel clusters.</span></div>
+<div class="flex gap-2"><span class="text-outline-variant">14:32:05</span><span class="text-secondary-fixed-dim">PROC</span><span>Running convolutional neural network (Model: PlantPath-v4.2).</span></div>
+<div class="flex gap-2"><span class="text-outline-variant">14:32:06</span><span class="text-error font-bold">ALRT</span><span>Match found: Northern Corn Leaf Blight (94.2% conf).</span></div>
+<div class="flex gap-2"><span class="text-outline-variant">14:32:06</span><span class="text-primary-fixed-dim">INFO</span><span>Generating overlay masks.</span></div>
+<div class="flex gap-2"><span class="text-outline-variant">14:32:07</span><span class="text-secondary-fixed-dim">PROC</span><span>Calculating area impact...</span></div>
+<div class="flex gap-2"><span class="text-outline-variant">14:32:08</span><span class="text-primary-fixed-dim">INFO</span><span>Syncing analysis to main dashboard.</span></div>
+<div class="flex gap-2 opacity-50"><span class="text-outline-variant">14:32:09</span><span class="text-secondary-fixed-dim">WAIT</span><span class="animate-pulse">Awaiting user action...</span></div>
+</div>
+<div class="p-4 border-t border-tertiary-container flex gap-2">
+<a href="reports.html" class="flex-1 text-center bg-surface-container-highest text-on-surface py-2 rounded font-label-sm border border-outline-variant hover:bg-surface-variant transition-colors block">Export Log</a>
+<a href="reports.html" class="flex-1 text-center bg-secondary text-on-secondary py-2 rounded font-label-sm hover:bg-secondary-container transition-colors block">Deploy Treatment</a>
+</div>
+</div>
+</aside>
+</main>
+<!-- Footer -->
+<footer class="bg-tertiary text-on-tertiary font-label-md text-label-md w-full py-12 px-margin-desktop grid grid-cols-1 md:grid-cols-2 gap-8 max-w-container-max mx-auto border-t border-outline-variant mt-auto">
+<div class="flex flex-col gap-4">
+<div class="font-headline-md text-headline-md text-on-tertiary">AgriVision AI</div>
+<div class="text-on-tertiary-fixed-variant">© 2024 AgriVision AI. Autonomous Aerial Intelligence for Precision Agriculture.</div>
+</div>
+<div class="flex gap-6 justify-start md:justify-end">
+<a class="text-on-tertiary-fixed-variant hover:text-on-tertiary underline transition-colors" href="index.html">Home</a>
+<a class="text-on-tertiary-fixed-variant hover:text-on-tertiary underline transition-colors" href="technology.html">Technology</a>
+<a class="text-on-tertiary-fixed-variant hover:text-on-tertiary underline transition-colors" href="dashboard.html">Dashboard</a>
+<a class="text-on-tertiary-fixed-variant hover:text-on-tertiary underline transition-colors" href="reports.html">Reports</a>
+</div>
+</footer>
+<script>
+  const btn = document.getElementById('mobile-menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  if (btn && menu) {
+    btn.addEventListener('click', () => {
+      menu.classList.toggle('hidden');
+    });
+  }
+</script>
+</body>
+</html>
